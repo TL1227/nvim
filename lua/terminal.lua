@@ -1,12 +1,3 @@
---I read somewhere you should set these if using powershell :)
-vim.o.shell = 'powershell -NoLogo'
-vim.o.shellcmdflag =
-'-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;'
-vim.o.shellredir = '2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode'
-vim.o.shellpipe = '2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode'
-vim.o.shellquote = ''
-vim.o.shellxquote = ''
-
 vim.api.nvim_create_autocmd("TermOpen", {
     pattern = { "*" },
     callback = function()
@@ -27,7 +18,21 @@ vim.api.nvim_create_autocmd("BufEnter", {
 })
 
 --open term in buffer on startup 
-vim.cmd("badd term://powershell.exe -NoLogo")
+if vim.fn.has("win32") == 1 then
+    --I read somewhere you should set these if using powershell :)
+    vim.o.shell = 'powershell -NoLogo'
+    vim.o.shellcmdflag =
+    '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;'
+    vim.o.shellredir = '2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode'
+    vim.o.shellpipe = '2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode'
+    vim.o.shellquote = ''
+    vim.o.shellxquote = ''
+
+    vim.cmd("badd term://powershell.exe -NoLogo")
+else
+    vim.cmd("badd term://bash")
+end
+
 vim.cmd("buffer term:")
 vim.cmd("set nobuflisted")
 vim.cmd("buffer 1")

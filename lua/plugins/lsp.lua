@@ -2,20 +2,8 @@ return {
     {
         'neovim/nvim-lspconfig',
         config = function()
-            require("lspconfig").clangd.setup {
-                cmd = { "clangd.cmd", "--compile-commands-dir=." }
-            }
-
-            require("lspconfig").lua_ls.setup {
-                cmd = { "lua-language-server.cmd" },
-                settings = {
-                    Lua = {
-                        diagnostics = {
-                            globals = { 'vim' }
-                        }
-                    }
-                }
-            }
+            --C++
+            --[[
 
             require("lspconfig").omnisharp.setup {
                 cmd = { "omnisharp.cmd" },
@@ -28,6 +16,18 @@ return {
                     },
                 },
             }
+            ]]--
+
+            vim.lsp.config("lua_ls", { settings = { Lua = { diagnostics = { globals = { "vim" }, }, }, } })
+
+            vim.lsp.enable('clangd')
+            vim.lsp.enable('lua_ls')
+            vim.lsp.enable('pylsp')
+
+            vim.diagnostic.config({
+                virtual_text = true,
+                signs = true,
+            })
         end
     },
     {
@@ -37,3 +37,4 @@ return {
         end,
     },
 }
+
