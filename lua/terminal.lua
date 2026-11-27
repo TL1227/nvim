@@ -37,6 +37,7 @@ vim.cmd("buffer term:")
 vim.cmd("set nobuflisted")
 vim.cmd("buffer 1")
 vim.cmd("stopinsert")
+vim.cmd("filetype detect") --Without this opening a file with 'nvim myfile' won't detect the filetype
 
 local function openTerminal()
     local windows = #vim.api.nvim_tabpage_list_wins(0)

@@ -14,6 +14,10 @@ vim.keymap.set("n", "<leader><tab>", ":ls<cr>:b ")
 vim.keymap.set("n", "-", ":Ex<cr>")
 vim.keymap.set("n", "<esc>", ":noh<cr>", { silent = true })
 
+--copy/paste
+vim.keymap.set("v", "<C-c>", '"+y')
+vim.keymap.set({ "n", "i", "v" }, "<C-v>", '"+p')
+
 --search for files
 vim.keymap.set("n", "<leader>ff", ":edit **/*<left>")
 vim.keymap.set("n", "<leader>fp", ":find **/Program.cs<cr>")
@@ -50,6 +54,13 @@ vim.cmd([[iab fr for (int i = 0; i <; i++)<esc>F;i]])
 vim.cmd([[iab fe foreach (var item in items)<esc>Frl]])
 vim.cmd([[iab iff if ()<left><c-r>=Eatchar('\s')<cr>]])
 
+--run script
+if vim.fn.has("win32") == 1 then
+    vim.keymap.set("n", "<leader>r", ":hor term ./run.bat<cr>")
+else
+    vim.keymap.set("n", "<leader>r", ":hor term ./run.sh<cr>")
+end
+
 --Lsp Attach
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(event)
@@ -72,7 +83,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 })
 
-vim.keymap.set("n", "gf", ":vimgrep /[^ =] <c-r><c-w>(/ */*<cr>ll", { buffer = true }) --go to function
+
 
 --read in local config file
 local readable = vim.fn.filereadable("vimconf.lua")
